@@ -21,7 +21,7 @@ function createEventCard(event, compact = false) {
   card.dataset.eventId = event.id;
   card.classList.toggle('compact', compact);
   card.querySelector('.event-date').innerHTML = `<span class="month">${parts.month}</span><strong>${parts.day}</strong><span class="weekday">(${parts.weekday})</span>`;
-  card.querySelector('.event-meta').innerHTML = `<span class="status ${event.status === '残りわずか' ? 'limited' : ''}">${event.status}</span><span>${event.time} 開演</span><span>${escapeHtml(event.ticketSite)}</span>`;
+  card.querySelector('.event-meta').innerHTML = `<span class="status ${event.status === '残りわずか' ? 'limited' : ''}">${event.status}</span><span>${event.time} 開演</span>`;
   card.querySelector('.event-title').textContent = event.title;
   card.querySelector('.event-venue').textContent = `${event.area} · ${event.venue}`;
   const artistList = card.querySelector('.event-artists');
@@ -33,9 +33,26 @@ function createEventCard(event, compact = false) {
     link.style.setProperty('--artist-color', artist.color);
     artistList.append(link);
   });
-  const ticket = card.querySelector('.ticket-button');
-  ticket.href = event.ticketUrl;
-  ticket.setAttribute('aria-label', `${event.title} のチケットサイトを開く`);
+  const destinations = event.tickets || [{ site: event.ticketSite, url: event.ticketUrl, types: [] }];
+  const grouped = new Map();
+  destinations.forEach(({ site, url, types = [] }) => {
+    if (!grouped.has(url)) grouped.set(url, { sites: new Set(), types: new Set() });
+    const group = grouped.get(url);
+    group.sites.add(site);
+    types.forEach((type) => group.types.add(type));
+  });
+  grouped.forEach((group, url) => {
+    const link = document.createElement('a');
+    const names = [...group.types].join('・');
+    const sites = [...group.sites].join('・');
+    link.className = 'ticket-button';
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = grouped.size > 1 && names ? `${names} (${sites})` : `チケット購入 (${sites})`;
+    link.setAttribute('aria-label', `${event.title} の${names || 'チケット'}を${sites}で開く（新しいタブ）`);
+    card.querySelector('.ticket-links').append(link);
+  });
   return fragment;
 }
 
@@ -61,7 +78,7 @@ function renderHome() {
   const update = () => {
     const query = input.value.trim().toLocaleLowerCase('ja');
     const matched = events.filter((event) => {
-      const words = [event.title, event.venue, event.area, event.ticketSite, ...event.artistIds.map((id) => `${getArtist(id).name} ${getArtist(id).kana}`)].join(' ').toLocaleLowerCase('ja');
+      const words = [event.title, event.venue, event.area, event.ticketSite, ...(event.tickets || []).map((ticket) => `${ticket.site} ${(ticket.types || []).join(' ')}`), ...event.artistIds.map((id) => `${getArtist(id).name} ${getArtist(id).kana}`)].join(' ').toLocaleLowerCase('ja');
       return (selectedArea === 'すべて' || event.area === selectedArea) && words.includes(query);
     });
     const list = document.querySelector('#event-list');
