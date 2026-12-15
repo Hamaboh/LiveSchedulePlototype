@@ -1,4 +1,4 @@
-const { artists, events } = window.LIVE_DATA;
+const { artists, events, sources, updatedAt } = window.LIVE_DATA;
 const app = document.querySelector('#app');
 const eventTemplate = document.querySelector('#event-card-template');
 const areas = ['すべて', ...new Set(events.map((event) => event.area))];
@@ -21,7 +21,7 @@ function createEventCard(event, compact = false) {
   card.dataset.eventId = event.id;
   card.classList.toggle('compact', compact);
   card.querySelector('.event-date').innerHTML = `<span class="month">${parts.month}</span><strong>${parts.day}</strong><span class="weekday">(${parts.weekday})</span>`;
-  card.querySelector('.event-meta').innerHTML = `<span class="status ${event.status === '残りわずか' ? 'limited' : ''}">${event.status}</span><span>${event.time} 開演</span>`;
+  card.querySelector('.event-meta').innerHTML = `<span class="status ${event.status === '残りわずか' ? 'limited' : ''}">${escapeHtml(event.status)}</span><span>${event.time} 開演</span>`;
   card.querySelector('.event-title').textContent = event.title;
   card.querySelector('.event-venue').textContent = `${event.area} · ${event.venue}`;
   const artistList = card.querySelector('.event-artists');
@@ -65,6 +65,7 @@ function renderHome() {
       <a class="hero-link" href="#artists">アーティストから探す <span>→</span></a>
       <div class="hero-stat"><strong>${artists.length}</strong><span>ARTISTS</span><strong>${events.length}</strong><span>UPCOMING<br>SHOWS</span></div>
     </section>
+    <aside class="data-note"><strong>掲載対象と更新状況</strong><p>${sources.map((source) => `${escapeHtml(source.name)}（${source.status === 'partial' ? '一部掲載' : '連携準備中'}）`).join(' / ')}</p><p>最終取得 ${escapeHtml(new Date(updatedAt).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' }))}（日本時間）。掲載は一部です。日時や販売状況は各販売ページでご確認ください。</p></aside>
     <section class="controls-section" aria-label="ライブの絞り込み">
       <div class="controls-heading"><p class="eyebrow">UPCOMING LIVE</p><h2>これからのライブ</h2></div>
       <label class="search-field"><span class="visually-hidden">イベント名、アーティスト名、会場で検索</span><input id="search" type="search" placeholder="イベント名、アーティスト、会場で検索" autocomplete="off"></label>
@@ -105,7 +106,7 @@ function renderArtist(artistId) {
   const artist = getArtist(artistId);
   if (!artist) { location.hash = '#/'; return; }
   const artistEvents = events.filter((event) => event.artistIds.includes(artist.id));
-  app.innerHTML = `<a class="back-link" href="#artists">← アーティスト一覧へ</a><section class="artist-profile" style="--artist-color:${artist.color}"><div class="profile-mark">${escapeHtml(artist.name.slice(0, 1))}</div><div><p class="eyebrow">${escapeHtml(artist.area)} BASED · ${escapeHtml(artist.kana)}</p><h1>${escapeHtml(artist.name)}</h1><p>${escapeHtml(artist.tagline)}</p><span>${artist.followers} followers</span></div></section><section class="artist-schedule"><div class="section-title"><div><p class="eyebrow">LIVE SCHEDULE</p><h2>${escapeHtml(artist.name)} のライブ予定</h2></div><span>${artistEvents.length} SHOWS</span></div><div class="event-list">${artistEvents.map((event) => { const wrapper = document.createElement('div'); wrapper.append(createEventCard(event)); return wrapper.innerHTML; }).join('')}</div></section><aside class="data-note"><strong>掲載情報について</strong><p>このプロトタイプではサンプルデータを表示しています。実運用ではチケットサイトの公式掲載情報を定期取得し、最終確認日時と情報元を各イベントに表示します。</p></aside>`;
+  app.innerHTML = `<a class="back-link" href="#artists">← アーティスト一覧へ</a><section class="artist-profile" style="--artist-color:${artist.color}"><div class="profile-mark">${escapeHtml(artist.name.slice(0, 1))}</div><div><p class="eyebrow">${escapeHtml(artist.area)} BASED · ${escapeHtml(artist.kana)}</p><h1>${escapeHtml(artist.name)}</h1><p>${escapeHtml(artist.tagline)}</p></div></section><section class="artist-schedule"><div class="section-title"><div><p class="eyebrow">LIVE SCHEDULE</p><h2>${escapeHtml(artist.name)} のライブ予定</h2></div><span>${artistEvents.length} SHOWS</span></div><div class="event-list">${artistEvents.map((event) => { const wrapper = document.createElement('div'); wrapper.append(createEventCard(event)); return wrapper.innerHTML; }).join('')}</div></section><aside class="data-note"><strong>掲載情報について</strong><p>掲載は一部です。最新の公演情報や販売状況はチケット販売ページでご確認ください。</p></aside>`;
 }
 
 function render() {

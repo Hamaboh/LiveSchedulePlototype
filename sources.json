@@ -1,0 +1,8 @@
+[
+  {"id":"ticketdive","name":"TicketDive","url":"https://ticketdive.com/","status":"partial"},
+  {"id":"pia","name":"チケットぴあ","url":"https://t.pia.jp/","status":"planned"},
+  {"id":"eplus","name":"イープラス","url":"https://eplus.jp/","status":"planned"},
+  {"id":"livepocket","name":"LivePocket","url":"https://t.livepocket.jp/","status":"planned"},
+  {"id":"ticketvillage","name":"TicketVillage","url":"https://ticketvillage.jp/","status":"planned"},
+  {"id":"peatix","name":"Peatix","url":"https://peatix.com/","status":"planned"}
+]
