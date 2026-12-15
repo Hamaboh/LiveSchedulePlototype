@@ -1,27 +1,409 @@
-/*
- * 将来の収集基盤との境界:
- * この配列を /api/events のJSONレスポンスに置き換えるだけで UI を維持できます。
- * ticketUrl は収集元の正規URL、artistIds は出演者を正規化した内部IDを想定しています。
- */
 window.LIVE_DATA = {
-  artists: [
-    { id: 'lilac', name: 'LILAC NOTE', kana: 'ライラックノート', color: '#8b5cf6', tagline: '日常に、少しだけ魔法を。', area: '東京', followers: '12.4K' },
-    { id: 'sunny', name: 'SUNNY PARADE', kana: 'サニーパレード', color: '#ff6b45', tagline: 'まっすぐなポップチューン。', area: '東京', followers: '8.6K' },
-    { id: 'melt', name: 'melt planet', kana: 'メルトプラネット', color: '#14b8a6', tagline: '溶け合うエレクトロ・ポップ。', area: '大阪', followers: '6.9K' },
-    { id: 'soda', name: 'SODA POPS', kana: 'ソーダポップス', color: '#0ea5e9', tagline: '炭酸みたいに弾ける、4人組。', area: '名古屋', followers: '5.2K' },
-    { id: 'velvet', name: 'VELVET MOON', kana: 'ベルベットムーン', color: '#db2777', tagline: '深夜のためのドリームポップ。', area: '東京', followers: '9.1K' },
-    { id: 'peach', name: 'PEACH CLUB', kana: 'ピーチクラブ', color: '#f472b6', tagline: 'カラフルで、ちょっと変。', area: '福岡', followers: '3.8K' }
+  "artists": [
+    {
+      "id": "6522bb416b198316",
+      "name": "iMiN!",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "6d5d3af57106c91e",
+      "name": "AdamLilith",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "3421b1d33c42e52c",
+      "name": "あんふぃる！",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "735b72bb9cca2d05",
+      "name": "TENRIN",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "9a5ad686b4a273fc",
+      "name": "ドレスコード",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "fbdc07f8dd444c3e",
+      "name": "ナナコロビヤオキ",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "2efbdff379062559",
+      "name": "NANIWA NOISE",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "bc4fc399be5d1d7c",
+      "name": "のんふぃく！",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "f53dfffea929b6b6",
+      "name": "ヒロインズ研究生大阪",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "9941d673fc12c0ee",
+      "name": "MEGAFON",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "b7180362e416191a",
+      "name": "夜光性アミューズ",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "ac9e42b152c2b1d8",
+      "name": "ラストシーン",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "481129e3f5c711aa",
+      "name": "iON!",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "006703e5039fa0ee",
+      "name": "iLiFE!",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "e95ed7184e2b481b",
+      "name": "chuLa",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "db74614ca68f63d1",
+      "name": "Appare!",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "14e7c722623deadb",
+      "name": "高嶺のなでしこ",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "ffa61c71e6bc0088",
+      "name": "FES☆TIVE",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "2734cad06b060829",
+      "name": "STAiNY",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "66755ecc2c67d28b",
+      "name": "RiNCENT♯",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "cb5ca9a009eff1c0",
+      "name": "ラナキュラ",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "39d10ba5be244b01",
+      "name": "Bunny La Crew",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "e296e4827587ded4",
+      "name": "Pastel Closet",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "f9f39b58e2593a50",
+      "name": "パラディーク",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "8f4324d30e7e04e5",
+      "name": "Ill",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "aed1a4740536a047",
+      "name": "パラレルサイダー",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "deb15646a9d6ec0e",
+      "name": "ZUTTOMOTTO",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "6f3a3f33c1f9650f",
+      "name": "ハルカエコー",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "32fa98d1382df53a",
+      "name": "なみだ色の消しごむ",
+      "kana": "",
+      "area": "地域未設定",
+      "tagline": "",
+      "followers": "",
+      "color": "#8b5cf6"
+    }
   ],
-  events: [
-    { id: 'e1', date: '2026-12-12', time: '18:30', title: 'LILAC NOTE one-man "afterglow"', venue: '渋谷 WWW X', area: '東京', ticketSite: 'LivePocket', ticketUrl: 'https://t.livepocket.jp/', artistIds: ['lilac'], status: '発売中' },
-    { id: 'e2', date: '2026-12-13', time: '12:00', title: 'IDOL CIRCUS vol.18', venue: '下北沢 ADRIFT', area: '東京', ticketSite: 'TIGET', ticketUrl: 'https://tiget.net/', artistIds: ['sunny', 'lilac', 'peach'], status: '発売中' },
-    { id: 'e3', date: '2026-12-14', time: '19:00', title: 'melt planet presents "COMET TRAIL"', venue: '心斎橋 CONPASS', area: '大阪', ticketSite: 'e+', ticketUrl: 'https://eplus.jp/', artistIds: ['melt', 'velvet'], status: '発売中' },
-    { id: 'e4', date: '2026-12-18', time: '18:45', title: 'SODA POPS 定期公演 #09', venue: '名古屋 RAD HALL', area: '名古屋', tickets: [{ site: 'TicketDive', url: 'https://t-dv.com/?demo=s', types: ['Sチケット'] }, { site: 'TicketDive', url: 'https://t-dv.com/?demo=general', types: ['一般チケット'] }], artistIds: ['soda'], status: '発売中' },
-    { id: 'e5', date: '2026-12-20', time: '13:30', title: 'WEEKEND POP MARKET', venue: 'Spotify O-nest', area: '東京', ticketSite: 'LivePocket', ticketUrl: 'https://t.livepocket.jp/', artistIds: ['sunny', 'velvet', 'peach'], status: '残りわずか' },
-    { id: 'e6', date: '2026-12-23', time: '18:30', title: 'LILAC NOTE × SODA POPS 2MAN LIVE', venue: '新宿 MARZ', area: '東京', ticketSite: 'TIGET', ticketUrl: 'https://tiget.net/', artistIds: ['lilac', 'soda'], status: '発売中' },
-    { id: 'e7', date: '2026-12-24', time: '17:30', title: 'Christmas Candy Party', venue: '福岡 BEAT STATION', area: '福岡', ticketSite: 'TicketDive', ticketUrl: 'https://t-dv.com/', artistIds: ['peach'], status: '発売中' },
-    { id: 'e8', date: '2026-12-27', time: '14:00', title: 'YEAR END IDOL FES 2026', venue: 'WOMB LIVE', area: '東京', ticketSite: 'e+', ticketUrl: 'https://eplus.jp/', artistIds: ['lilac', 'sunny', 'melt', 'soda', 'velvet'], status: '発売中' },
-    { id: 'e9', date: '2027-01-10', time: '18:00', title: 'VELVET MOON 月夜のワンマン', venue: '恵比寿 LIQUIDROOM', area: '東京', ticketSite: 'LivePocket', ticketUrl: 'https://t.livepocket.jp/', artistIds: ['velvet'], status: '先行受付中' },
-    { id: 'e10', date: '2027-01-17', time: '13:00', title: 'NEW YEAR POP 2027', venue: '梅田 BananaHall', area: '大阪', ticketSite: 'TicketDive', ticketUrl: 'https://t-dv.com/', artistIds: ['melt', 'soda'], status: '発売中' }
-  ]
+  "events": [
+    {
+      "id": "ticketdive-sister1220",
+      "date": "2026-12-20",
+      "time": "12:00",
+      "title": "SiSTER!!!!!",
+      "venue": "Shibuya LOVEZ",
+      "area": "未分類",
+      "ticketSite": "TicketDive",
+      "ticketUrl": "https://ticketdive.com/event/sister1220",
+      "status": "販売状況は要確認",
+      "artistIds": [
+        "481129e3f5c711aa",
+        "6522bb416b198316",
+        "3421b1d33c42e52c",
+        "006703e5039fa0ee",
+        "bc4fc399be5d1d7c"
+      ]
+    },
+    {
+      "id": "ticketdive-1220yorufes",
+      "date": "2026-12-20",
+      "time": "12:00",
+      "title": "YORU-FES Vol.12",
+      "venue": "KT Zepp Yokohama",
+      "area": "未分類",
+      "ticketSite": "TicketDive",
+      "ticketUrl": "https://ticketdive.com/event/1220yorufes",
+      "status": "販売状況は要確認",
+      "artistIds": [
+        "b7180362e416191a",
+        "9941d673fc12c0ee",
+        "735b72bb9cca2d05",
+        "e95ed7184e2b481b",
+        "db74614ca68f63d1",
+        "14e7c722623deadb",
+        "ffa61c71e6bc0088",
+        "2734cad06b060829",
+        "66755ecc2c67d28b",
+        "cb5ca9a009eff1c0",
+        "39d10ba5be244b01",
+        "e296e4827587ded4",
+        "f9f39b58e2593a50",
+        "8f4324d30e7e04e5",
+        "aed1a4740536a047",
+        "deb15646a9d6ec0e",
+        "6f3a3f33c1f9650f",
+        "32fa98d1382df53a",
+        "ac9e42b152c2b1d8"
+      ]
+    },
+    {
+      "id": "ticketdive-TENRIN1",
+      "date": "2026-12-21",
+      "time": "14:00",
+      "title": "TENRIN単独イベント",
+      "venue": "神田明神ホール",
+      "area": "未分類",
+      "ticketSite": "TicketDive",
+      "ticketUrl": "https://ticketdive.com/event/TENRIN1",
+      "status": "販売状況は要確認",
+      "artistIds": [
+        "735b72bb9cca2d05"
+      ]
+    },
+    {
+      "id": "ticketdive-XmasOSAKA261227",
+      "date": "2026-12-27",
+      "time": "12:00",
+      "title": "HEROINES X’mas in Osaka",
+      "venue": "Zepp Osaka Bayside",
+      "area": "未分類",
+      "ticketSite": "TicketDive",
+      "ticketUrl": "https://ticketdive.com/event/XmasOSAKA261227",
+      "status": "販売状況は要確認",
+      "artistIds": [
+        "6522bb416b198316",
+        "6d5d3af57106c91e",
+        "3421b1d33c42e52c",
+        "735b72bb9cca2d05",
+        "9a5ad686b4a273fc",
+        "fbdc07f8dd444c3e",
+        "2efbdff379062559",
+        "bc4fc399be5d1d7c",
+        "f53dfffea929b6b6",
+        "9941d673fc12c0ee",
+        "b7180362e416191a",
+        "ac9e42b152c2b1d8"
+      ]
+    },
+    {
+      "id": "ticketdive-NIGHTCRUISE26-27",
+      "date": "2027-01-17",
+      "time": "13:40",
+      "title": "夜光性アミューズWINTER TOUR ’26-’27 「NIGHT CRUISE」",
+      "venue": "BEAT STATION",
+      "area": "未分類",
+      "ticketSite": "TicketDive",
+      "ticketUrl": "https://ticketdive.com/event/NIGHTCRUISE26-27",
+      "status": "販売状況は要確認",
+      "artistIds": [
+        "b7180362e416191a"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ticketdive",
+      "name": "TicketDive",
+      "url": "https://ticketdive.com/",
+      "status": "partial"
+    },
+    {
+      "id": "pia",
+      "name": "チケットぴあ",
+      "url": "https://t.pia.jp/",
+      "status": "planned"
+    },
+    {
+      "id": "eplus",
+      "name": "イープラス",
+      "url": "https://eplus.jp/",
+      "status": "planned"
+    },
+    {
+      "id": "livepocket",
+      "name": "LivePocket",
+      "url": "https://t.livepocket.jp/",
+      "status": "planned"
+    },
+    {
+      "id": "ticketvillage",
+      "name": "TicketVillage",
+      "url": "https://ticketvillage.jp/",
+      "status": "planned"
+    },
+    {
+      "id": "peatix",
+      "name": "Peatix",
+      "url": "https://peatix.com/",
+      "status": "planned"
+    }
+  ],
+  "updatedAt": "2026-12-15T15:33:48.310580+00:00"
 };
