@@ -33,3 +33,35 @@ dialog { width:min(92vw,480px); border:0; padding:2.2rem; background:var(--paper
   .ticket-links { grid-column:2; max-width:none; justify-content:flex-start; margin-top:.35rem; }
   .ticket-links .ticket-button { width:auto; }
 }
+
+/* Simple, neutral presentation for the schedule. */
+:root { --ink:#20242b; --paper:#fff; --line:#dce1e5; --muted:#59636f; --coral:#315d86; --yellow:#315d86; }
+.site-header { background:#fff; backdrop-filter:none; }
+.brand span,.brand i { color:var(--ink); }
+.hero { min-height:0; padding:3rem max(1.25rem, calc((100vw - 1040px)/2)); background:#f3f5f7; color:var(--ink); }
+.hero:before,.hero:after,.hero-stat { display:none; }
+.hero h1 { font-size:clamp(2rem,4vw,3rem); }
+.hero h1 em,.hero-link { color:#315d86; }
+.hero-copy { color:#4c5661; }
+.artist-strip { background:#f3f5f7; }
+.artist-strip .text-link { color:#315d86; }
+.artist-orbs { display:none; }
+.artist-strip { display:block; }
+.artist-card { background:#fff; }
+.artist-mark { background:#e8edf1; color:#34414d; box-shadow:none; }
+.artist-profile { min-height:0; padding:2rem max(1.25rem, calc((100vw - 1040px)/2)); background:#f3f5f7; color:var(--ink); }
+.artist-profile .eyebrow { color:#59636f; }
+.artist-profile h1 { font-size:clamp(2rem,4vw,3rem); }
+.event-date .month { font-size:.7rem; white-space:nowrap; }
+.event-card { grid-template-columns:85px minmax(0,1fr) auto; }
+.event-artists a { color:#315d86; }
+.ticket-button { background:#315d86; }
+.ticket-button:hover { background:#203f5c; }
+.data-note { background:#f3f5f7; border-color:#aab9c5; }
+@media (max-width:650px) {
+ .hero { padding:2rem 1.25rem; }
+ .hero h1 { font-size:2rem; }
+ .event-card { grid-template-columns:70px minmax(0,1fr); }
+ .event-date .month { font-size:.65rem; }
+ .artist-profile { padding:1.5rem 1.25rem; }
+}

@@ -1,27 +1,30 @@
-/*
- * 将来の収集基盤との境界:
- * この配列を /api/events のJSONレスポンスに置き換えるだけで UI を維持できます。
- * ticketUrl は収集元の正規URL、artistIds は出演者を正規化した内部IDを想定しています。
- */
+// 2026-12-23に手動確認。自動更新は行っていません。
+const lp = (id) => `https://livepocket.jp/e/${id}`;
+const td = (id) => `https://ticketdive.com/event/${id}`;
+const e = (id,date,time,title,venue,area,artist,site,url,status='販売中') => ({id,date,time,title,venue,area,artistIds:[artist],ticketSite:site,ticketUrl:url,status});
 window.LIVE_DATA = {
-  artists: [
-    { id: 'lilac', name: 'LILAC NOTE', kana: 'ライラックノート', color: '#8b5cf6', tagline: '日常に、少しだけ魔法を。', area: '東京', followers: '12.4K' },
-    { id: 'sunny', name: 'SUNNY PARADE', kana: 'サニーパレード', color: '#ff6b45', tagline: 'まっすぐなポップチューン。', area: '東京', followers: '8.6K' },
-    { id: 'melt', name: 'melt planet', kana: 'メルトプラネット', color: '#14b8a6', tagline: '溶け合うエレクトロ・ポップ。', area: '大阪', followers: '6.9K' },
-    { id: 'soda', name: 'SODA POPS', kana: 'ソーダポップス', color: '#0ea5e9', tagline: '炭酸みたいに弾ける、4人組。', area: '名古屋', followers: '5.2K' },
-    { id: 'velvet', name: 'VELVET MOON', kana: 'ベルベットムーン', color: '#db2777', tagline: '深夜のためのドリームポップ。', area: '東京', followers: '9.1K' },
-    { id: 'peach', name: 'PEACH CLUB', kana: 'ピーチクラブ', color: '#f472b6', tagline: 'カラフルで、ちょっと変。', area: '福岡', followers: '3.8K' }
-  ],
-  events: [
-    { id: 'e1', date: '2026-12-12', time: '18:30', title: 'LILAC NOTE one-man "afterglow"', venue: '渋谷 WWW X', area: '東京', ticketSite: 'LivePocket', ticketUrl: 'https://t.livepocket.jp/', artistIds: ['lilac'], status: '発売中' },
-    { id: 'e2', date: '2026-12-13', time: '12:00', title: 'IDOL CIRCUS vol.18', venue: '下北沢 ADRIFT', area: '東京', ticketSite: 'TIGET', ticketUrl: 'https://tiget.net/', artistIds: ['sunny', 'lilac', 'peach'], status: '発売中' },
-    { id: 'e3', date: '2026-12-14', time: '19:00', title: 'melt planet presents "COMET TRAIL"', venue: '心斎橋 CONPASS', area: '大阪', ticketSite: 'e+', ticketUrl: 'https://eplus.jp/', artistIds: ['melt', 'velvet'], status: '発売中' },
-    { id: 'e4', date: '2026-12-18', time: '18:45', title: 'SODA POPS 定期公演 #09', venue: '名古屋 RAD HALL', area: '名古屋', tickets: [{ site: 'TicketDive', url: 'https://t-dv.com/?demo=s', types: ['Sチケット'] }, { site: 'TicketDive', url: 'https://t-dv.com/?demo=general', types: ['一般チケット'] }], artistIds: ['soda'], status: '発売中' },
-    { id: 'e5', date: '2026-12-20', time: '13:30', title: 'WEEKEND POP MARKET', venue: 'Spotify O-nest', area: '東京', ticketSite: 'LivePocket', ticketUrl: 'https://t.livepocket.jp/', artistIds: ['sunny', 'velvet', 'peach'], status: '残りわずか' },
-    { id: 'e6', date: '2026-12-23', time: '18:30', title: 'LILAC NOTE × SODA POPS 2MAN LIVE', venue: '新宿 MARZ', area: '東京', ticketSite: 'TIGET', ticketUrl: 'https://tiget.net/', artistIds: ['lilac', 'soda'], status: '発売中' },
-    { id: 'e7', date: '2026-12-24', time: '17:30', title: 'Christmas Candy Party', venue: '福岡 BEAT STATION', area: '福岡', ticketSite: 'TicketDive', ticketUrl: 'https://t-dv.com/', artistIds: ['peach'], status: '発売中' },
-    { id: 'e8', date: '2026-12-27', time: '14:00', title: 'YEAR END IDOL FES 2026', venue: 'WOMB LIVE', area: '東京', ticketSite: 'e+', ticketUrl: 'https://eplus.jp/', artistIds: ['lilac', 'sunny', 'melt', 'soda', 'velvet'], status: '発売中' },
-    { id: 'e9', date: '2027-01-10', time: '18:00', title: 'VELVET MOON 月夜のワンマン', venue: '恵比寿 LIQUIDROOM', area: '東京', ticketSite: 'LivePocket', ticketUrl: 'https://t.livepocket.jp/', artistIds: ['velvet'], status: '先行受付中' },
-    { id: 'e10', date: '2027-01-17', time: '13:00', title: 'NEW YEAR POP 2027', venue: '梅田 BananaHall', area: '大阪', ticketSite: 'TicketDive', ticketUrl: 'https://t-dv.com/', artistIds: ['melt', 'soda'], status: '発売中' }
-  ]
-};
+ artists:[{id:'ray',name:'RAY',kana:'レイ',color:'#333',area:'',tagline:'',followers:''},{id:'bellring',name:'BELLRING少女ハート',kana:'ベルリングショウジョハート',color:'#333',area:'',tagline:'',followers:''}],
+ events:[
+ e('b1','2026-12-24','18:45','BELLRING少女ハート Xmas特別企画「重大発表 MISSION: IMPOSSIBLE」','PATIA神保町店','東京','bellring','LivePocket',lp('brgh261224')),
+ e('b2','2026-12-25','19:00','SHINJUKUMARZ 25th Anniversary UNIVERSE企画「Dance party SP」','新宿MARZ','東京','bellring','LivePocket',lp('wltwm')),
+ e('b3','2026-12-26','14:00','【昼の部】SALON DE NOIR NOIR TOUR 2026 FINAL 上映会＆銀座ラグジュアリーチェキ会','TCC試写室','東京','bellring','LivePocket',lp('brghnoir1226day')),
+ e('b4','2026-12-26','15:55','【夜の部】SALON DE NOIR NOIR TOUR 2026 FINAL 上映会＆銀座ラグジュアリーチェキ会','TCC試写室','東京','bellring','LivePocket',lp('brghnoir1226night')),
+ e('b5','2026-12-28','12:00','INFINITY LIVE presents「ASTROTRONIC - GRAND FINALE 2026 #1 -」','下北沢シャングリラ','東京','bellring','TicketDive',td('20261228_day')),
+ e('b6','2026-12-31','11:50','大晦日特別企画 BELLRING少女ハート主催「Q/B」','新宿LOFT','東京','bellring','LivePocket',lp('brgh261231')),
+ e('b7','2026-12-31','16:30','AQBI DIG - PARTY','新宿MARZ','東京','bellring','LivePocket',lp('aqbidig-party2026')),
+ e('b8','2026-12-31','21:45','AQBI DIG - COUNTDOWN','新宿MARZ','東京','bellring','LivePocket',lp('aqbidig-countdown2026')),
+ e('b9','2027-01-08','14:00','SABORIRYU','恵比寿リキッドルーム','東京','bellring','TicketDive',td('SABORIRYU2027108')),
+ e('r1','2027-01-09','11:30','日ノ目企画 presents “HINOME OF THE YEAR 2027” Day.1','京都FANJ','京都','ray','TicketDive',td('hnmoty2027')),
+ e('r2','2027-01-10','11:30','日ノ目企画 presents “HINOME OF THE YEAR 2027” Day.2','京都FANJ','京都','ray','TicketDive',td('hnmoty2027')),
+ e('b10','2027-01-10','12:00','Aperture - Goodbye Party!!','GARRET udagawa','東京','bellring','LivePocket',lp('rjenu'),'売切'),
+ e('r3','2027-01-11','12:00','RAY ONE-MAN LIVE「光」','京都ROKA','京都','ray','TicketDive',td('20270111Light')),
+ e('b11','2027-01-11','18:30','小廻うの新成人記念イベント「サーモンは餃子に入りますか？」','大塚Hearts Next','東京','bellring','LivePocket',lp('brgh270111')),
+ e('r4','2027-01-13','18:30','PANIC in the PARTY','浅草VAMPKIN','東京','ray','TicketDive',td('panipa-vampkin-20270113')),
+ e('b12','2027-01-14','19:00','～shinjuku loft THE THREE～ 燦然と。','新宿LOFT','東京','bellring','LivePocket',lp('i_8gd'),'販売前'),
+ e('b13','2027-01-18','19:25','BELLRING少女ハート 服部つばめ 昭和歌謡リサイタル','代々木Barbara','東京','bellring','LivePocket',lp('brgh270118')),
+ e('r5','2027-01-23','11:00','alienation vol.2','Shibuya Milkyway','東京','ray','LivePocket',lp('alienation_vol2')),
+ e('b14','2027-02-05','19:00','ENDER YEAHHHz「退屈を終わらせる5番勝負！YEAHHHHH!!」ROUND 2','新宿MARZ','東京','bellring','LivePocket',lp('round2')),
+ e('r6','2027-02-13','13:00','もしゅぱ!!（RAYは2部出演）','新宿MARZ','東京','ray','TicketDive',td('moshparty_1')),
+ {...e('b15','2027-02-21',null,'きのホ。presents「ホ。フェス2027」DAY2','京都KBSホール','京都','bellring','TicketDive',td('pofes2027_1day_students'),'先行受付中'),tickets:[{site:'TicketDive',url:td('pofes2027_1day_students'),types:['1DAY（一般・学生）']},{site:'TicketDive',url:td('pofes2027_2days'),types:['2DAYS']},{site:'TicketDive',url:td('pofes2027_special'),types:['超応援']}]},
+ e('r7','2027-02-26','19:00','ENDER YEAHHHz「退屈を終わらせる5番勝負！YEAHHHHH!!」ROUND 4','新宿MARZ','東京','ray','LivePocket',lp('round4'))
+ ]};

@@ -5,7 +5,7 @@ const areas = ['すべて', ...new Set(events.map((event) => event.area))];
 const formatter = new Intl.DateTimeFormat('ja-JP', { month: 'numeric', day: 'numeric', weekday: 'short' });
 
 const getArtist = (id) => artists.find((artist) => artist.id === id);
-const eventDate = (event) => new Date(`${event.date}T${event.time}:00`);
+const eventDate = (event) => new Date(`${event.date}T${event.time || '00:00'}:00`);
 const route = () => location.hash.replace(/^#\/?/, '') || '/';
 const escapeHtml = (value) => String(value).replace(/[&<>'"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[character]);
 
@@ -20,8 +20,8 @@ function createEventCard(event, compact = false) {
   const parts = dateParts(event);
   card.dataset.eventId = event.id;
   card.classList.toggle('compact', compact);
-  card.querySelector('.event-date').innerHTML = `<span class="month">${parts.month}</span><strong>${parts.day}</strong><span class="weekday">(${parts.weekday})</span>`;
-  card.querySelector('.event-meta').innerHTML = `<span class="status ${event.status === '残りわずか' ? 'limited' : ''}">${event.status}</span><span>${event.time} 開演</span>`;
+  card.querySelector('.event-date').innerHTML = `<span class="month">${event.date.slice(0, 4)}年 ${parts.month}</span><strong>${parts.day}</strong><span class="weekday">(${parts.weekday})</span>`;
+  card.querySelector('.event-meta').innerHTML = `<span class="status">${escapeHtml(event.status)}</span><span>${event.time ? `${event.time} 開演` : '開演時刻未定'}</span>`;
   card.querySelector('.event-title').textContent = event.title;
   card.querySelector('.event-venue').textContent = `${event.area} · ${event.venue}`;
   const artistList = card.querySelector('.event-artists');
@@ -61,7 +61,7 @@ function renderHome() {
     <section class="hero">
       <p class="eyebrow">LIVE SCHEDULE DIRECTORY</p>
       <h1>好きなアイドルの<br><em>次のライブ</em>を、すぐに。</h1>
-      <p class="hero-copy">インディーズアイドルの出演情報を、アーティストごとに。<br>チケット購入まで迷わない、ライブ予定のための場所。</p>
+      <p class="hero-copy">RAYとBELLRING少女ハートのチケット情報を一覧で確認できます。<br>2026年12月23日確認。情報は自動更新されません。</p>
       <a class="hero-link" href="#artists">アーティストから探す <span>→</span></a>
       <div class="hero-stat"><strong>${artists.length}</strong><span>ARTISTS</span><strong>${events.length}</strong><span>UPCOMING<br>SHOWS</span></div>
     </section>
@@ -98,14 +98,14 @@ function renderHome() {
 }
 
 function renderArtists() {
-  app.innerHTML = `<section class="page-heading"><p class="eyebrow">ARTIST DIRECTORY</p><h1>アーティストを探す。</h1><p>気になるグループを選ぶと、出演予定とチケット購入先をまとめて確認できます。</p></section><section class="artist-grid">${artists.map((artist) => { const count = events.filter((event) => event.artistIds.includes(artist.id)).length; return `<a class="artist-card" href="#/artists/${artist.id}" style="--artist-color:${artist.color}"><div class="artist-mark">${escapeHtml(artist.name.slice(0, 1))}</div><div><p>${escapeHtml(artist.area)} · UPCOMING ${count}</p><h2>${escapeHtml(artist.name)}</h2><span>${escapeHtml(artist.tagline)}</span></div><b aria-hidden="true">→</b></a>`; }).join('')}</section>`;
+  app.innerHTML = `<section class="page-heading"><p class="eyebrow">ARTIST DIRECTORY</p><h1>アーティストを探す。</h1><p>気になるグループを選ぶと、出演予定とチケット購入先をまとめて確認できます。</p></section><section class="artist-grid">${artists.map((artist) => { const count = events.filter((event) => event.artistIds.includes(artist.id)).length; return `<a class="artist-card" href="#/artists/${artist.id}" style="--artist-color:${artist.color}"><div class="artist-mark">${escapeHtml(artist.name.slice(0, 1))}</div><div><p>予定 ${count}件</p><h2>${escapeHtml(artist.name)}</h2></div><b aria-hidden="true">→</b></a>`; }).join('')}</section>`;
 }
 
 function renderArtist(artistId) {
   const artist = getArtist(artistId);
   if (!artist) { location.hash = '#/'; return; }
   const artistEvents = events.filter((event) => event.artistIds.includes(artist.id));
-  app.innerHTML = `<a class="back-link" href="#artists">← アーティスト一覧へ</a><section class="artist-profile" style="--artist-color:${artist.color}"><div class="profile-mark">${escapeHtml(artist.name.slice(0, 1))}</div><div><p class="eyebrow">${escapeHtml(artist.area)} BASED · ${escapeHtml(artist.kana)}</p><h1>${escapeHtml(artist.name)}</h1><p>${escapeHtml(artist.tagline)}</p><span>${artist.followers} followers</span></div></section><section class="artist-schedule"><div class="section-title"><div><p class="eyebrow">LIVE SCHEDULE</p><h2>${escapeHtml(artist.name)} のライブ予定</h2></div><span>${artistEvents.length} SHOWS</span></div><div class="event-list">${artistEvents.map((event) => { const wrapper = document.createElement('div'); wrapper.append(createEventCard(event)); return wrapper.innerHTML; }).join('')}</div></section><aside class="data-note"><strong>掲載情報について</strong><p>このプロトタイプではサンプルデータを表示しています。実運用ではチケットサイトの公式掲載情報を定期取得し、最終確認日時と情報元を各イベントに表示します。</p></aside>`;
+  app.innerHTML = `<a class="back-link" href="#artists">← アーティスト一覧へ</a><section class="artist-profile"><div><p class="eyebrow">ARTIST</p><h1>${escapeHtml(artist.name)}</h1></div></section><section class="artist-schedule"><div class="section-title"><div><p class="eyebrow">LIVE SCHEDULE</p><h2>${escapeHtml(artist.name)} のライブ予定</h2></div><span>${artistEvents.length} 件</span></div><div class="event-list">${artistEvents.map((event) => { const wrapper = document.createElement('div'); wrapper.append(createEventCard(event)); return wrapper.innerHTML; }).join('')}</div></section><aside class="data-note"><strong>掲載情報について</strong><p>2026年12月23日確認。情報は自動更新されません。販売状況や公演内容はリンク先でご確認ください。</p></aside>`;
 }
 
 function render() {
