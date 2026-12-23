@@ -26,7 +26,7 @@ npm run build
 
 ## データ連携の設計
 
-現在は [`data.js`](data.js) に2026年12月23日に手動確認したRAYとBELLRING少女ハートの情報を置いています。自動収集・自動更新は未実装です。情報の変更や販売終了が画面に自動反映されないため、購入前にリンク先を確認してください。同名の別人の可能性があるLivePocket検索結果は除外しています。
+現在は2026年12月23日時点の静的なスナップショットです。`registrations.json` はシートのA〜D列が揃った行の写しであり、シートとの自動同期は未実装です。`node scripts/inspect-registrations.mjs` はTicketDiveの登録を確認してローカルに `registration-report.json` を出力し、`node scripts/build-registration-snapshot.mjs` は一致した単日イベントを `registered-data.js` に変換します。複数日公演は出演日を区別できないため自動掲載から除外しています。LivePocketは事前に手動確認したBELLRING少女ハートの情報です。情報の変更や販売終了は自動反映されないため、購入前にリンク先を確認してください。
 
 実装時は `window.LIVE_DATA.events` と同じ形の JSON を収集APIから返す設計です。画面コードを変更せずに、`data.js` を `fetch('/api/events')` に置き換えられます。
 
